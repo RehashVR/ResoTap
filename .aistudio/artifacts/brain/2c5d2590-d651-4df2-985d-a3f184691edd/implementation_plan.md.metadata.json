@@ -1,0 +1,6 @@
+{
+  "summary": "Implementation plan for ResoTap, a mobile-first acoustic coin-tap NDT inspection web application with Web Audio DSP, interactive surface heatmap, audible Demo Mode, local history/PDF/JSON export, and server-side Gemini inspection reporting.",
+  "updatedAt": "2026-12-17T17:26:53.725313485Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

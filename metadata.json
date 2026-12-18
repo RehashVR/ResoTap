@@ -1,0 +1,6 @@
+{
+  "name": "ResoTap",
+  "description": "Acoustic coin-tap Non-Destructive Testing (NDT) platform with Web Audio DSP, interactive surface anomaly heatmaps, and Gemini engineering inspection summaries.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
