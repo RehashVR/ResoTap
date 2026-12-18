@@ -89,6 +89,16 @@ npm test
 
 Unit tests live in `src/audio/dsp.test.ts` and cover peak-frequency detection, spectral centroid, Hi/Lo band energy ratio, and ring-down decay duration against `src/audio/dsp.ts`.
 
+## Security & Hardening
+
+ResoTap is built with a stateless backend and strict client/server boundaries:
+
+- **Server-Side-Only Secrets:** `GEMINI_API_KEY` stays strictly in server `process.env` and is never exposed to frontend bundles or committed files.
+- **Stateless API & Local Ownership:** Exposes a single AI report route (`POST /api/inspect/report`) with a structured 404 handler for unknown API paths. All inspection history stays local in the browser (`localStorage`)—no user database or login tracking.
+- **Abuse & Bot Protection:** Per-IP rate limiting (general API limits plus burst and per-minute caps on report generation with `Retry-After` headers), strict `application/json` content-type enforcement, and same-origin verification to block cross-site scripted calls.
+- **Strict Input & Upload Validation:** Enforces field types, text lengths, and numeric bounds on both client and server. Uploaded photos are restricted by size and raster format with **JPEG/PNG magic-byte verification** to block disguised SVG/HTML payloads.
+- **Transport & Logging:** Production responses enforce HTTPS (reverse-proxy protocol checks + HSTS), strict security/no-cache API headers, and structured JSON security logs for errors and rejected requests without logging secrets.
+
 ## Disclaimer
 
 ResoTap is a screening aid, not a certified NDT instrument. It does not establish airworthiness, building-code compliance, or structural fitness. Acoustic shifts can have overlapping physical causes (e.g., moisture ingress vs. delamination, skin-thickness attenuation), and results depend on tap technique, surface conditions, and microphone placement. Always confirm findings with appropriate secondary NDT methods and qualified engineering judgment.
